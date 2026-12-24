@@ -21,20 +21,17 @@ jobs:
 
       - name: Build
         run: |
-          if [ -f YouTubeCarLite-Final-Complete.zip ]; then
-            unzip -o YouTubeCarLite-Final-Complete.zip
-          fi
+          ls -la
+          for z in *.zip; do
+            if [ -f "$z" ]; then unzip -o "$z"; fi
+          done
           SETTINGS=$(find . -name 'settings.gradle*' | head -n 1)
           if [ -z "$SETTINGS" ]; then
             echo "settings.gradle not found"
             exit 1
           fi
           cd "$(dirname "$SETTINGS")"
-          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
-            bash gradlew assembleDebug
-          else
-            gradle assembleDebug
-          fi
+          gradle assembleDebug
 
       - uses: actions/upload-artifact@v6
         with:
